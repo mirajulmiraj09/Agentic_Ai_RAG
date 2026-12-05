@@ -1,17 +1,16 @@
-# Your four decisions (see ASSIGNMENT.md). Try options first with
-#   python -m retrieval.report --set tokenizer=stem --compare baseline
-# then write your final choices here.
+# Assignment 4 - selected configuration based on the experiments currently available.
+# These choices are provisional until the combined final configuration is rerun.
 
-tokenizer: split        # D1  split | words | stem | ngrams
-chunker: whole          # D2  whole | heading
-add_title: false        # D2  true = put the notice title and date on every chunk
-retriever: bm25         # D3  bm25 | dense | hybrid
-drop_superseded: false  # D4  true = hide notices that a newer notice replaces
+tokenizer: stem          # D1: stem | words | ngrams | split
+chunker: heading          # D2: whole | heading
+add_title: false         # D2: heading without title performed slightly better than adding title
+retriever: dense         # D3: best measured Recall@10 and MRR; higher latency than hybrid/BM25
+drop_superseded: true    # D4: prevents replaced notices from being returned as current
 
-# You do not need to change anything below this line.
-min_score: 0            # optional: return nothing when the best score is below this (0 = always answer)
+# Do not change below unless the assignment requires an experiment.
+min_score: 0
 k: 10
-chunk_size: 80          # only for chunker: fixed
+chunk_size: 80
 bm25:
   k1: 1.5
   b: 0.75
